@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GOAT METRICS: THE GLITCHED REALITY</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+--bg:#0B0C10;
+--messi-primary:#00f5ff;
+--messi-secondary:#ff2d9b;
+--messi-glow:rgba(0,245,255,0.4);
+--ronaldo-primary:#ff4500;
+--ronaldo-secondary:#ffd700;
+--ronaldo-glow:rgba(255,69,0,0.4);
+--glass:rgba(255,255,255,0.04);
+--glass-border:rgba(255,255,255,0.08);
+--text-primary:#e8eaf0;
+--text-dim:#6b7280;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text-primary);font-family:'Rajdhani',sans-serif;overflow-x:hidden;min-height:100vh;}
+
+/* SCANLINES */
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.15) 2px,rgba(0,0,0,0.15) 4px);pointer-events:none;z-index:9999;}
+
+/* MATRIX CANVAS */
+#matrixCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.12;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#0B0C10;}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--messi-primary),var(--ronaldo-primary));}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;overflow:hidden;}
+.hero-split{display:flex;width:100%;height:100%;position:absolute;top:0;left:0;}
+.hero-messi{flex:1;background:linear-gradient(135deg,rgba(0,245,255,0.06) 0%,transparent 60%);}
+.hero-ronaldo{flex:1;background:linear-gradient(225deg,rgba(255,69,0,0.06) 0%,transparent 60%);}
+.hero-divider{position:absolute;left:50%;top:0;height:100%;width:2px;background:linear-gradient(180deg,transparent,var(--messi-primary),var(--ronaldo-primary),transparent);box-shadow:0 0 20px var(--messi-primary),0 0 40px var(--ronaldo-primary);animation:laserPulse 2s ease-in-out infinite;}
+@keyframes laserPulse{0%,100%{opacity:0.6;box-shadow:0 0 10px var(--messi-primary),0 0 20px var(--ronaldo-primary);}50%{opacity:1;box-shadow:0 0 30px var(--messi-primary),0 0 60px var(--ronaldo-primary);}}
+
+.hero-content{position:relative;z-index:2;text-align:center;padding:20px;}
+.hero-title{font-family:'Orbitron',monospace;font-size:clamp(1.4rem,5vw,3.5rem);font-weight:900;line-height:1.1;letter-spacing:0.05em;cursor:pointer;user-select:none;}
+.hero-title:hover .t-goat{animation:chromaShift 0.3s ease forwards;}
+@keyframes chromaShift{0%{text-shadow:none;}50%{text-shadow:-3px 0 #ff2d9b,3px 0 #00f5ff,0 0 20px rgba(255,255,255,0.5);}100%{text-shadow:none;}}
+.t-goat{color:#fff;display:inline-block;}
+.t-metrics{color:var(--messi-primary);text-shadow:0 0 20px var(--messi-primary);}
+.t-glitched{color:var(--ronaldo-primary);text-shadow:0 0 20px var(--ronaldo-primary);}
+.t-reality{color:var(--ronaldo-secondary);text-shadow:0 0 20px var(--ronaldo-secondary);}
+.hero-sub{font-family:'Share Tech Mono',monospace;font-size:clamp(0.65rem,2vw,0.85rem);color:var(--text-dim);letter-spacing:0.3em;margin-top:12px;animation:flicker 4s ease-in-out infinite;}
+@keyframes flicker{0%,100%{opacity:1;}92%{opacity:1;}93%{opacity:0.3;}94%{opacity:1;}96%{opacity:0.5;}97%{opacity:1;}}
+
+.player-badges{display:flex;gap:clamp(30px,8vw,120px);margin-top:30px;justify-content:center;flex-wrap:wrap;}
+.player-badge{text-align:center;padding:16px 24px;border-radius:8px;position:relative;cursor:default;}
+.badge-messi{background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.3);box-shadow:0 0 20px rgba(0,245,255,0.1),inset 0 0 20px rgba(0,245,255,0.03);}
+.badge-ronaldo{background:rgba(255,69,0,0.05);border:1px solid rgba(255,69,0,0.3);box-shadow:0 0 20px rgba(255,69,0,0.1),inset 0 0 20px rgba(255,69,0,0.03);}
+.badge-name{font-family:'Orbitron',monospace;font-size:clamp(0.8rem,3vw,1.4rem);font-weight:900;letter-spacing:0.1em;}
+.badge-messi .badge-name{color:var(--messi-primary);text-shadow:0 0 15px var(--messi-primary);}
+.badge-ronaldo .badge-name{color:var(--ronaldo-primary);text-shadow:0 0 15px var(--ronaldo-primary);}
+.badge-country{font-size:0.75rem;color:var(--text-dim);letter-spacing:0.2em;margin-top:4px;}
+.badge-ballondor{font-family:'Share Tech Mono',monospace;font-size:0.7rem;margin-top:8px;padding:4px 10px;border-radius:4px;}
+.badge-messi .badge-ballondor{color:var(--messi-primary);border:1px solid rgba(0,245,255,0.3);}
+.badge-ronaldo .badge-ballondor{color:var(--ronaldo-secondary);border:1px solid rgba(255,215,0,0.3);}
+
+/* QUICK STATS BAR */
+.quick-stats{position:relative;z-index:1;display:flex;justify-content:center;gap:0;flex-wrap:wrap;background:rgba(0,0,0,0.5);border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);backdrop-filter:blur(10px);}
+.qs-item{display:flex;flex-direction:column;align-items:center;padding:12px 20px;border-right:1px solid var(--glass-border);min-width:120px;flex:1;}
+.qs-item:last-child{border-right:none;}
+.qs-label{font-size:0.6rem;letter-spacing:0.2em;color:var(--text-dim);text-transform:uppercase;margin-bottom:6px;}
+.qs-vals{display:flex;gap:16px;align-items:center;}
+.qs-m{font-family:'Orbitron',monospace;font-size:clamp(0.8rem,2vw,1rem);font-weight:700;color:var(--messi-primary);text-shadow:0 0 10px var(--messi-primary);}
+.qs-sep{color:var(--text-dim);font-size:0.8rem;}
+.qs-r{font-family:'Orbitron',monospace;font-size:clamp(0.8rem,2vw,1rem);font-weight:700;color:var(--ronaldo-primary);text-shadow:0 0 10px var(--ronaldo-primary);}
+
+/* MAIN CONTENT */
+.main-content{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:20px 16px 60px;}
+
+/* TABS */
+.tab-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:30px;background:rgba(0,0,0,0.4);padding:8px;border-radius:10px;border:1px solid var(--glass-border);}
+.tab-btn{font-family:'Orbitron',monospace;font-size:clamp(0.5rem,1.5vw,0.65rem);font-weight:700;letter-spacing:0.08em;padding:8px 12px;border-radius:6px;border:1px solid transparent;cursor:pointer;transition:all 0.3s ease;background:transparent;color:var(--text-dim);flex:1;min-width:80px;text-align:center;}
+.tab-btn:hover{color:#fff;border-color:var(--glass-border);}
+.tab-btn.active{background:linear-gradient(135deg,rgba(0,245,255,0.15),rgba(255,69,0,0.15));border-color:rgba(0,245,255,0.4);color:#fff;box-shadow:0 0 15px rgba(0,245,255,0.1);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION HEADER */
+.section-header{font-family:'Orbitron',monospace;font-size:clamp(0.8rem,2.5vw,1.1rem);font-weight:900;letter-spacing:0.2em;color:#fff;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap:12px;cursor:pointer;}
+.section-header:hover{animation:chromaShift 0.3s ease;}
+.sh-line{flex:1;height:1px;background:linear-gradient(90deg,var(--messi-primary),transparent);}
+.sh-line-r{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ronaldo-primary));}
+
+/* GLASS CARD */
+.glass-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:20px;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:all 0.3s ease;}
+.glass-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);}
+.glass-card:hover{border-color:rgba(255,255,255,0.15);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
+.glass-card:hover::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,255,255,0.01) 3px,rgba(0,255,255,0.01) 4px);pointer-events:none;animation:staticNoise 0.1s steps(1) infinite;}
+@keyframes staticNoise{0%{opacity:1;}25%{opacity:0.8;}50%{opacity:1;}75%{opacity:0.9;}100%{opacity:1;}}
+
+/* GRID LAYOUTS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:768px){.grid-2{grid-template-columns:1fr;}.grid-3{grid-template-columns:1fr;}}
+
+/* PLAYER COLUMN HEADERS */
+.col-headers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-bottom:2px;text-align:center;padding:0 20px;}
+.col-h{font-family:'Orbitron',monospace;font-size:0.6rem;letter-spacing:0.15em;padding:8px 0;}
+.col-h.messi{color:var(--messi-primary);}
+.col-h.ronaldo{color:var(--ronaldo-primary);}
+.col-h.center{color:var(--text-dim);}
+
+/* STAT ROWS */
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;align-items:center;padding:10px 20px;border-bottom:1px solid rgba(255,255,255,0.04);transition:background 0.2s;}
+.stat-row:hover{background:rgba(255,255,255,0.02);}
+.stat-row:last-child{border-bottom:none;}
+.stat-val{font-family:'Orbitron',monospace;font-size:clamp(0.8rem,2vw,1.1rem);font-weight:700;text-align:center;}
+.stat-val.messi{color:var(--messi-primary);text-shadow:0 0 8px rgba(0,245,255,0.5);}
+.stat-val.ronaldo{color:var(--ronaldo-primary);text-shadow:0 0 8px rgba(255,69,0,0.5);}
+.stat-label{font-size:clamp(0.65rem,1.5vw,0.8rem);color:var(--text-dim);text-align:center;letter-spacing:0.05em;}
+.stat-winner-m{color:var(--messi-primary)!important;text-shadow:0 0 15px var(--messi-primary)!important;font-size:clamp(1rem,2.5vw,1.4rem)!important;}
+.stat-winner-r{color:var(--ronaldo-primary)!important;text-shadow:0 0 15px var(--ronaldo-primary)!important;font-size:clamp(1rem,2.5vw,1.4rem)!important;}
+
+/* BALLON D'OR CARDS */
+.bdor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.bdor-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;padding:16px;position:relative;overflow:hidden;transition:all 0.3s;}
+.bdor-card.messi-win{border-left:3px solid var(--messi-primary);}
+.bdor-card.ronaldo-win{border-left:3px solid var(--ronaldo-primary);}
+.bdor-year{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:#fff;}
+.bdor-winner-label{font-size:0.6rem;letter-spacing:0.2em;color:var(--text-dim);margin-bottom:4px;}
+.bdor-winner-name{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;margin-bottom:12px;}
+.messi-win .bdor-winner-name{color:var(--messi-primary);text-shadow:0 0 10px var(--messi-primary);}
+.ronaldo-win .bdor-winner-name{color:var(--ronaldo-primary);text-shadow:0 0 10px var(--ronaldo-primary);}
+.bdor-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.bdor-player-stat{background:rgba(0,0,0,0.3);border-radius:6px;padding:8px;text-align:center;}
+.bps-name{font-size:0.55rem;letter-spacing:0.15em;color:var(--text-dim);margin-bottom:4px;}
+.bps-goals{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;}
+.bps-assists{font-family:'Share Tech Mono',monospace;font-size:0.7rem;margin-top:2px;}
+.bps-apps{font-size:0.6rem;color:var(--text-dim);margin-top:2px;}
+.bdor-card.messi-win .bdor-player-stat:first-child{border:1px solid rgba(0,245,255,0.2);}
+.bdor-card.ronaldo-win .bdor-player-stat:last-child{border:1px solid rgba(255,69,0,0.2);}
+
+/* DEBATE TOGGLE */
+.debate-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;padding:5px 10px;border-radius:4px;border:1px solid rgba(255,165,0,0.4);background:rgba(255,165,0,0.05);font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:#ffa500;animation:blinkBorder 1s ease-in-out infinite;user-select:none;}
+@keyframes blinkBorder{0%,100%{border-color:rgba(255,165,0,0.4);box-shadow:none;}50%{border-color:rgba(255,165,0,0.8);box-shadow:0 0 10px rgba(255,165,0,0.3);}}
+.debate-dot{width:6px;height:6px;border-radius:50%;background:#ffa500;animation:blinkDot 0.8s steps(1) infinite;}
+@keyframes blinkDot{0%,100%{opacity:1;}50%{opacity:0;}}
+.debate-panel{display:none;margin-top:12px;border-top:1px solid rgba(255,165,0,0.2);padding-top:12px;}
+.debate-panel.open{display:block;animation:crtGlitch 0.4s ease;}
+@keyframes crtGlitch{0%{transform:skewX(0deg);filter:none;}20%{transform:skewX(-2deg);filter:hue-rotate(90deg) brightness(1.5);}40%{transform:skewX(2deg);filter:hue-rotate(-90deg);}60%{transform:skewX(-1deg);filter:none;}80%{transform:skewX(0.5deg);}100%{transform:skewX(0deg);filter:none;}}
+.warning-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:4px;background:rgba(255,69,0,0.1);border:1px solid rgba(255,69,0,0.4);color:#ff4500;font-size:0.6rem;font-family:'Share Tech Mono',monospace;animation:orangeFlash 0.8s ease-in-out infinite;margin-bottom:10px;}
+@keyframes orangeFlash{0%,100%{opacity:1;background:rgba(255,69,0,0.1);}50%{opacity:0.7;background:rgba(255,69,0,0.2);}}
+.debate-stat-block{background:rgba(0,0,0,0.4);border:1px solid rgba(255,165,0,0.2);border-radius:8px;padding:12px;}
+.dsb-title{font-size:0.65rem;color:#ffa500;letter-spacing:0.1em;margin-bottom:8px;font-family:'Share Tech Mono',monospace;}
+.dsb-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.dsb-player{font-size:0.7rem;color:var(--text-dim);}
+.dsb-val{font-family:'Orbitron',monospace;font-size:0.8rem;color:#ffa500;}
+
+/* ANATOMY SECTION */
+.anatomy-container{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:640px){.anatomy-container{grid-template-columns:1fr;}}
+.anatomy-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:20px;}
+.ac-title{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.15em;margin-bottom:16px;text-align:center;}
+.ac-messi .ac-title{color:var(--messi-primary);}
+.ac-ronaldo .ac-title{color:var(--ronaldo-primary);}
+.stat-bar-item{margin-bottom:14px;}
+.sbi-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.sbi-label{font-size:0.7rem;color:var(--text-dim);letter-spacing:0.1em;}
+.sbi-val{font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:700;}
+.ac-messi .sbi-val{color:var(--messi-primary);}
+.ac-ronaldo .sbi-val{color:var(--ronaldo-primary);}
+.bar-track{height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.5s ease;position:relative;}
+.bar-fill::after{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:rgba(255,255,255,0.6);border-radius:2px;animation:barGlare 2s ease-in-out infinite;}
+@keyframes barGlare{0%,100%{opacity:0.6;}50%{opacity:1;box-shadow:0 0 8px rgba(255,255,255,0.8);}}
+.ac-messi .bar-fill{background:linear-gradient(90deg,rgba(0,245,255,0.3),var(--messi-primary));}
+.ac-ronaldo .bar-fill{background:linear-gradient(90deg,rgba(255,69,0,0.3),var(--ronaldo-primary));}
+
+/* COMPETITION SPLIT */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;}
+@media(max-width:600px){.comp-grid{grid-template-columns:1fr;}}
+.comp-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;padding:16px;text-align:center;}
+.cc-label{font-size:0.6rem;letter-spacing:0.2em;color:var(--text-dim);margin-bottom:12px;text-transform:uppercase;}
+.cc-vals{display:flex;justify-content:center;align-items:center;gap:12px;}
+.cc-m,.cc-r{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.cc-num{font-family:'Orbitron',monospace;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:900;}
+.cc-m .cc-num{color:var(--messi-primary);text-shadow:0 0 15px var(--messi-primary);}
+.cc-r .cc-num{color:var(--ronaldo-primary);text-shadow:0 0 15px var(--ronaldo-primary);}
+.cc-sub{font-size:0.55rem;color:var(--text-dim);letter-spacing:0.1em;}
+.cc-div{color:var(--text-dim);font-size:1.2rem;align-self:center;}
+
+/* GOLDEN BOOTS TABLE */
+.boots-table{width:100%;border-collapse:collapse;}
+.boots-table th{font-family:'Orbitron',monospace;font-size:0.55rem;letter-spacing:0.15em;color:var(--text-dim);padding:8px 12px;border-bottom:1px solid var(--glass-border);text-align:center;}
+.boots-table th:first-child{text-align:left;}
+.boots-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:0.8rem;}
+.boots-table td:first-child{color:var(--text-dim);}
+.boots-table td:nth-child(2){font-family:'Orbitron',monospace;font-weight:700;color:var(--messi-primary);text-align:center;text-shadow:0 0 8px rgba(0,245,255,0.4);}
+.boots-table td:nth-child(3){font-family:'Orbitron',monospace;font-weight:700;color:var(--ronaldo-primary);text-align:center;text-shadow:0 0 8px rgba(255,69,0,0.4);}
+.boots-table tr:hover td{background:rgba(255,255,255,0.02);}
+.boots-winner-m{background:rgba(0,245,255,0.05)!important;}
+.boots-winner-r{background:rgba(255,69,0,0.05)!important;}
+
+/* ODOMETER EFFECT */
+.odometer{display:inline-block;animation:odoCount 1.5s ease-out;}
+@keyframes odoCount{0%{filter:blur(4px);opacity:0;transform:translateY(-10px);}80%{filter:blur(0);opacity:1;transform:translateY(2px);}100%{transform:translateY(0);}}
+
+/* PULSE GLOW */
+.pulse-m{animation:pulseM 3s ease-in-out infinite;}
+@keyframes pulseM{0%,100%{text-shadow:0 0 8px rgba(0,245,255,0.5);}50%{text-shadow:0 0 20px rgba(0,245,255,1),0 0 40px rgba(0,245,255,0.5);}}
+.pulse-r{animation:pulseR 3s ease-in-out infinite;}
+@keyframes pulseR{0%,100%{text-shadow:0 0 8px rgba(255,69,0,0.5);}50%{text-shadow:0 0 20px rgba(255,69,0,1),0 0 40px rgba(255,69,0,0.5);}}
+
+/* TROPHY ROW */
+.trophy-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;justify-content:center;}
+.trophy-item{background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px;}
+.ti-num{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;}
+.ti-label{font-size:0.6rem;color:var(--text-dim);letter-spacing:0.1em;margin-top:2px;}
+
+/* FOOTER */
+.footer{position:relative;z-index:1;text-align:center;padding:30px;border-top:1px solid var(--glass-border);font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:var(--text-dim);letter-spacing:0.2em;}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+.tab-btn{font-size:0.45rem;padding:6px 8px;}
+.bdor-grid{grid-template-columns:1fr;}
+.col-headers,.stat-row{padding:8px 10px;}
+}
+
+/* LASER LINE SEPARATOR */
+.laser-sep{height:1px;background:linear-gradient(90deg,transparent,var(--messi-primary),var(--ronaldo-primary),transparent);margin:24px 0;box-shadow:0 0 10px rgba(0,245,255,0.3);}
+
+/* AWARD BADGE */
+.award-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:4px;font-size:0.6rem;font-family:'Share Tech Mono',monospace;margin-left:8px;}
+.ab-messi{background:rgba(0,245,255,0.1);border:1px solid rgba(0,245,255,0.3);color:var(--messi-primary);}
+.ab-ronaldo{background:rgba(255,69,0,0.1);border:1px solid rgba(255,69,0,0.3);color:var(--ronaldo-primary);}
+
+/* NOTE TEXT */
+.note-text{font-size:0.65rem;color:var(--text-dim);font-family:'Share Tech Mono',monospace;margin-top:8px;padding:6px 10px;background:rgba(255,255,255,0.02);border-radius:4px;border-left:2px solid rgba(255,165,0,0.4);}
+</style>
+</head>
+<body>
+<canvas id="matrixCanvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-split">
+    <div class="hero-messi"></div>
+    <div class="hero-ronaldo"></div>
+  </div>
+  <div class="hero-divider"></div>
+  <div class="hero-content">
+    <div class="hero-title">
+      <span class="t-goat">GOAT </span><span class="t-metrics">METRICS</span><br>
+      <span class="t-glitched">THE GLITCHED </span><span class="t-reality">REALITY</span>
+    </div>
+    <div class="hero-sub">[ MESSI vs RONALDO // DEFINITIVE DATA // ALL-TIME CAREER METRICS ]</div>
+    <div class="player-badges">
+      <div class="player-badge badge-messi">
+        <div class="badge-name pulse-m">L. MESSI</div>
+        <div class="badge-country">🇦🇷 ARGENTINA • INTER MIAMI</div>
+        <div class="badge-ballondor">🏆 8× BALLON D'OR WINNER</div>
+      </div>
+      <div class="player-badge badge-ronaldo">
+        <div class="badge-name pulse-r">C. RONALDO</div>
+        <div class="badge-country">🇵🇹 PORTUGAL • AL NASSR</div>
+        <div class="badge-ballondor">🏆 5× BALLON D'OR WINNER</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK STATS BAR -->
+<div class="quick-stats">
+  <div class="qs-item">
+    <div class="qs-label">Career Goals</div>
+    <div class="qs-vals">
+      <span class="qs-m odometer">~916</span>
+      <span class="qs-sep">vs</span>
+      <span class="qs-r odometer">~975</span>
+    </div>
+  </div>
+  <div class="qs-item">
+    <div class="qs-label">Career Assists</div>
+    <div class="qs-vals">
+      <span class="qs-m odometer">414</span>
+      <span class="qs-sep">vs</span>
+      <span class="qs-r odometer">261</span>
+    </div>
+  </div>
+  <div class="qs-item">
+    <div class="qs-label">Ballon d'Or</div>
+    <div class="qs-vals">
+      <span class="qs-m odometer">8</span>
+      <span class="qs-sep">vs</span>
+      <span class="qs-r odometer">5</span>
+    </div>
+  </div>
+  <div class="qs-item">
+    <div class="qs-label">Major Trophies</div>
+    <div class="qs-vals">
+      <span class="qs-m odometer">45</span>
+      <span class="qs-sep">vs</span>
+      <span class="qs-r odometer">35</span>
+    </div>
+  </div>
+  <div class="qs-item">
+    <div class="qs-label">UCL Goals</div>
+    <div class="qs-vals">
+      <span class="qs-m odometer">~129</span>
+      <span class="qs-sep">vs</span>
+      <span class="qs-r odometer">140</span>
+    </div>
+  </div>
+  <div class="qs-item">
+    <div class="qs-label">Intl Goals</div>
+    <div class="qs-vals">
+      <span class="qs-m odometer">~122</span>
+      <span class="qs-sep">vs</span>
+      <span class="qs-r odometer">145</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <!-- TABS -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('trophies')">TROPHIES & GOLDEN BOOTS</button>
+    <button class="tab-btn" onclick="switchTab('ballondor')">13 BALLON D'OR SEASONS</button>
+    <button class="tab-btn" onclick="switchTab('splits')">ELITE COMPETITION SPLITS</button>
+    <button class="tab-btn" onclick="switchTab('anatomy')">ANATOMICAL GOALS</button>
+  </div>
+
+  <!-- TAB: TROPHIES & GOLDEN BOOTS -->
+  <div id="tab-trophies" class="tab-panel active">
+    <div class="section-header"><span class="sh-line"></span>MAJOR TROPHIES & UEFA AWARDS<span class="sh-line-r"></span></div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="glass-card" style="border-left:3px solid var(--messi-primary);">
+        <div style="text-align:center;">
+          <div style="font-size:0.6rem;letter-spacing:0.2em;color:var(--text-dim);margin-bottom:8px;">TOTAL MAJOR TROPHIES</div>
+          <div style="font-family:'Orbitron',monospace;font-size:3rem;font-weight:900;color:var(--messi-primary);text-shadow:0 0 30px var(--messi-primary);" class="pulse-m odometer">45</div>
+          <div style="font-size:0.7rem;color:var(--text-dim);">LIONEL MESSI</div>
+        </div>
+      </div>
+      <div class="glass-card" style="border-left:3px solid var(--ronaldo-primary);">
+        <div style="text-align:center;">
+          <div style="font-size:0.6rem;letter-spacing:0.2em;color:var(--text-dim);margin-bottom:8px;">TOTAL MAJOR TROPHIES</div>
+          <div style="font-family:'Orbitron',monospace;font-size:3rem;font-weight:900;color:var(--ronaldo-primary);text-shadow:0 0 30px var(--ronaldo-primary);" class="pulse-r odometer">35</div>
+          <div style="font-size:0.7rem;color:var(--text-dim);">CRISTIANO RONALDO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="margin-bottom:20px;">
+      <div style="font-family:'Orbitron',monospace;font-size:0.7rem;color:var(--text-dim);margin-bottom:12px;letter-spacing:0.15em;">UEFA PLAYER OF THE SEASON / BEST PLAYER IN EUROPE</div>
+      <div class="col-headers">
+        <div class="col-h messi">MESSI</div>
+        <div class="col-h center">AWARD</div>
+        <div class="col-h ronaldo">RONALDO</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">2</div>
+        <div class="stat-label">UEFA Best Player<br><span style="font-size:0.6rem;">2011, 2015</span></div>
+        <div class="stat-val ronaldo odometer">3</div>
+      </div>
+      <div style="text-align:center;margin-top:8px;font-size:0.6rem;color:var(--text-dim);">Ronaldo years: 2014, 2016, 2017</div>
+    </div>
+
+    <div class="laser-sep"></div>
+    <div class="section-header"><span class="sh-line"></span>GOLDEN BOOTS — COMPETITION BREAKDOWN<span class="sh-line-r"></span></div>
+
+    <div class="glass-card">
+      <div class="col-headers">
+        <div class="col-h messi">MESSI</div>
+        <div class="col-h center">COMPETITION</div>
+        <div class="col-h ronaldo">RONALDO</div>
+      </div>
+      <div class="stat-row boots-winner-m">
+        <div class="stat-val messi stat-winner-m odometer">8</div>
+        <div class="stat-label">La Liga (Pichichi)<br><span style="font-size:0.55rem;color:var(--messi-primary);">Messi: '10,'12,'13,'17,'18,'19,'20,'21</span></div>
+        <div class="stat-val ronaldo odometer">3</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">0</div>
+        <div class="stat-label">Premier League</div>
+        <div class="stat-val ronaldo odometer">1</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">0</div>
+        <div class="stat-label">Serie A (Capocannoniere)</div>
+        <div class="stat-val ronaldo odometer">1</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">0</div>
+        <div class="stat-label">Saudi Pro League</div>
+        <div class="stat-val ronaldo odometer">1</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">0</div>
+        <div class="stat-label">MLS (Major League Soccer)</div>
+        <div class="stat-val ronaldo odometer">0</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">0</div>
+        <div class="stat-label">Sporting CP (Primeira Liga)</div>
+        <div class="stat-val ronaldo odometer">0</div>
+      </div>
+      <div class="stat-row boots-winner-r" style="border-top:1px solid var(--glass-border);">
+        <div class="stat-val messi odometer">6</div>
+        <div class="stat-label">UCL Top Scorer<br><span style="font-size:0.55rem;color:var(--ronaldo-primary);">Ronaldo: '08,'13,'14,'15,'16,'17,'18</span><br><span style="font-size:0.55rem;color:var(--messi-primary);">Messi: '09,'10,'11,'12,'15*,'19</span><br><span style="font-size:0.5rem;color:var(--text-dim);">*2014-15 joint top scorer</span></div>
+        <div class="stat-val ronaldo stat-winner-r odometer">7</div>
+      </div>
+      <div class="stat-row boots-winner-m">
+        <div class="stat-val messi stat-winner-m odometer">6</div>
+        <div class="stat-label">European Golden Shoe<br><span style="font-size:0.55rem;color:var(--messi-primary);">Messi: '10,'12,'13,'17,'18,'19</span><br><span style="font-size:0.55rem;color:var(--ronaldo-primary);">Ronaldo: '08,'11,'14,'15</span></div>
+        <div class="stat-val ronaldo odometer">4</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">1</div>
+        <div class="stat-label">International (World Cup/Euros/Copa)<br><span style="font-size:0.55rem;">Messi: Copa América 2021 | Ronaldo: Euro 2020</span></div>
+        <div class="stat-val ronaldo odometer">1</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: BALLON D'OR SEASONS -->
+  <div id="tab-ballondor" class="tab-panel">
+    <div class="section-header"><span class="sh-line"></span>THE 13 BALLON D'OR SEASONS<span class="sh-line-r"></span></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+      <div style="padding:10px 16px;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.2);border-radius:8px;text-align:center;">
+        <div style="font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;color:var(--messi-primary);text-shadow:0 0 20px var(--messi-primary);">8</div>
+        <div style="font-size:0.6rem;color:var(--text-dim);letter-spacing:0.1em;">MESSI WINS</div>
+      </div>
+      <div style="padding:10px 16px;background:rgba(255,69,0,0.05);border:1px solid rgba(255,69,0,0.2);border-radius:8px;text-align:center;">
+        <div style="font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;color:var(--ronaldo-primary);text-shadow:0 0 20px var(--ronaldo-primary);">5</div>
+        <div style="font-size:0.6rem;color:var(--text-dim);letter-spacing:0.1em;">RONALDO WINS</div>
+      </div>
+      <div style="padding:10px 16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;font-size:0.65rem;color:var(--text-dim);font-family:'Share Tech Mono',monospace;display:flex;align-items:center;flex:1;min-width:200px;">
+        ⚡ Head-to-head runner-up: Messi 5× | Ronaldo 4×
+      </div>
+    </div>
+    <div class="bdor-grid" id="bdorGrid"></div>
+  </div>
+
+  <!-- TAB: ELITE COMPETITION SPLITS -->
+  <div id="tab-splits" class="tab-panel">
+    <div class="section-header"><span class="sh-line"></span>ELITE COMPETITION SPLITS<span class="sh-line-r"></span></div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="cc-label">All-Time Career Goals</div>
+        <div class="cc-vals">
+          <div class="cc-m"><div class="cc-num odometer">~916</div><div class="cc-sub">MESSI</div></div>
+          <div class="cc-div">|</div>
+          <div class="cc-r"><div class="cc-num odometer">~975</div><div class="cc-sub">RONALDO</div></div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="cc-label">All-Time Career Assists</div>
+        <div class="cc-vals">
+          <div class="cc-m"><div class="cc-num odometer">414</div><div class="cc-sub">MESSI</div></div>
+          <div class="cc-div">|</div>
+          <div class="cc-r"><div class="cc-num odometer">261</div><div class="cc-sub">RONALDO</div></div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="cc-label">Goals Difference</div>
+        <div class="cc-vals">
+          <div class="cc-r" style="flex:1;text-align:center;"><div class="cc-num" style="color:var(--ronaldo-primary);font-size:1.4rem;">+59</div><div class="cc-sub" style="color:var(--ronaldo-primary);">RONALDO LEADS</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="laser-sep"></div>
+
+    <!-- LEAGUE -->
+    <div style="font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.2em;color:var(--text-dim);margin-bottom:12px;">◈ LEAGUE COMPETITIONS (ALL-TIME)</div>
+    <div class="glass-card" style="margin-bottom:16px;">
+      <div class="col-headers">
+        <div class="col-h messi">MESSI</div>
+        <div class="col-h center">METRIC</div>
+        <div class="col-h ronaldo">RONALDO</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">~558</div>
+        <div class="stat-label">League Goals</div>
+        <div class="stat-val ronaldo stat-winner-r odometer">~600</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi stat-winner-m odometer">257</div>
+        <div class="stat-label">League Assists</div>
+        <div class="stat-val ronaldo odometer">~162</div>
+      </div>
+    </div>
+
+    <!-- UCL -->
+    <div style="font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.2em;color:var(--text-dim);margin-bottom:12px;">◈ UEFA CHAMPIONS LEAGUE</div>
+    <div class="glass-card" style="margin-bottom:16px;">
+      <div class="col-headers">
+        <div class="col-h messi">MESSI</div>
+        <div class="col-h center">METRIC</div>
+        <div class="col-h ronaldo">RONALDO</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">~129</div>
+        <div class="stat-label">UCL Goals</div>
+        <div class="stat-val ronaldo stat-winner-r odometer">140</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">~40</div>
+        <div class="stat-label">UCL Assists</div>
+        <div class="stat-val ronaldo stat-winner-r odometer">42</div>
+      </div>
+    </div>
+
+    <!-- INTERNATIONAL -->
+    <div style="font-family:'Orbitron',monospace;font-size:0.75rem;letter-spacing:0.2em;color:var(--text-dim);margin-bottom:12px;">◈ INTERNATIONAL (NATIONAL TEAM)</div>
+    <div class="glass-card">
+      <div class="col-headers">
+        <div class="col-h messi">MESSI</div>
+        <div class="col-h center">METRIC</div>
+        <div class="col-h ronaldo">RONALDO</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">~122</div>
+        <div class="stat-label">International Goals</div>
+        <div class="stat-val ronaldo stat-winner-r odometer">145</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi stat-winner-m odometer">61</div>
+        <div class="stat-label">International Assists</div>
+        <div class="stat-val ronaldo odometer">~37</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: ANATOMICAL GOALS -->
+  <div id="tab-anatomy" class="tab-panel">
+    <div class="section-header"><span class="sh-line"></span>ANATOMICAL GOALS BREAKDOWN<span class="sh-line-r"></span></div>
+    <div class="anatomy-container">
+      <!-- MESSI -->
+      <div class="anatomy-card ac-messi" style="border:1px solid rgba(0,245,255,0.2);">
+        <div class="ac-title">⚡ LIONEL MESSI</div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">LEFT FOOT</span><span class="sbi-val">~710</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:83%;"></div></div>
+        </div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">RIGHT FOOT</span><span class="sbi-val">~105</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:12%;"></div></div>
+        </div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">HEADERS</span><span class="sbi-val">~26</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:3%;"></div></div>
+        </div>
+        <div class="laser-sep" style="margin:16px 0;"></div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">PENALTIES</span><span class="sbi-val">~111</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:12%;"></div></div>
+        </div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">NON-PENALTY GOALS</span><span class="sbi-val">~805</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%;"></div></div>
+        </div>
+        <div class="note-text">Messi: Predominantly left-footed natural. Non-penalty goals dominate career total — ~88% of all goals scored from open play or set-pieces.</div>
+      </div>
+      <!-- RONALDO -->
+      <div class="anatomy-card ac-ronaldo" style="border:1px solid rgba(255,69,0,0.2);">
+        <div class="ac-title">🔥 CRISTIANO RONALDO</div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">RIGHT FOOT</span><span class="sbi-val">~625</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:64%;"></div></div>
+        </div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">LEFT FOOT</span><span class="sbi-val">~170</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:17%;"></div></div>
+        </div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">HEADERS</span><span class="sbi-val">~150</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:15%;"></div></div>
+        </div>
+        <div class="laser-sep" style="margin:16px 0;"></div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">PENALTIES</span><span class="sbi-val">~168</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:17%;"></div></div>
+        </div>
+        <div class="stat-bar-item">
+          <div class="sbi-header"><span class="sbi-label">NON-PENALTY GOALS</span><span class="sbi-val">~800</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%;"></div></div>
+        </div>
+        <div class="note-text">Ronaldo: Most complete scoring profile in history. Headers (~15%) are elite — reflecting aerial athleticism. True two-footed and aerial threat across all zones.</div>
+      </div>
+    </div>
+
+    <div class="laser-sep"></div>
+
+    <!-- HEAD TO HEAD COMPARISON -->
+    <div class="section-header"><span class="sh-line"></span>HEAD-TO-HEAD GOAL TYPE COMPARISON<span class="sh-line-r"></span></div>
+    <div class="glass-card">
+      <div class="col-headers">
+        <div class="col-h messi">MESSI</div>
+        <div class="col-h center">METHOD</div>
+        <div class="col-h ronaldo">RONALDO</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">~710</div>
+        <div class="stat-label">Left Foot Goals</div>
+        <div class="stat-val ronaldo odometer">~170</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">~105</div>
+        <div class="stat-label">Right Foot Goals</div>
+        <div class="stat-val ronaldo stat-winner-r odometer">~625</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">~26</div>
+        <div class="stat-label">Headed Goals</div>
+        <div class="stat-val ronaldo stat-winner-r odometer">~150</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi odometer">~111</div>
+        <div class="stat-label">Penalty Goals</div>
+        <div class="stat-val ronaldo stat-winner-r odometer">~168</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-val messi stat-winner-m odometer">~805</div>
+        <div class="stat-label">Non-Penalty Goals</div>
+        <div class="stat-val ronaldo odometer">~800</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  [ GOAT METRICS: THE GLITCHED REALITY ] // DATA COMPILED FROM CAREER RECORDS // ALL STATS APPROXIMATE WHERE MARKED ~
+</div>
+
+<script>
+// MATRIX RAIN
+const canvas = document.getElementById('matrixCanvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+const chars='アイウエオカキクケコABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*(){}[]<>?/\\|';
+const fontSize=12;
+let cols=Math.floor(canvas.width/fontSize);
+let drops=Array(cols).fill(1);
+function drawMatrix(){
+  ctx.fillStyle='rgba(11,12,16,0.05)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  cols=Math.floor(canvas.width/fontSize);
+  while(drops.length<cols)drops.push(1);
+  for(let i=0;i<cols;i++){
+    const c=chars[Math.floor(Math.random()*chars.length)];
+    const ratio=i/cols;
+    if(ratio<0.5){ctx.fillStyle=`rgba(0,245,255,${0.3+Math.random()*0.4})`;}
+    else{ctx.fillStyle=`rgba(255,69,0,${0.3+Math.random()*0.4})`;}
+    ctx.font=`${fontSize}px 'Share Tech Mono'`;
+    ctx.fillText(c,i*fontSize,drops[i]*fontSize);
+    if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)drops[i]=0;
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix,50);
+
+// TAB SWITCHING
+function switchTab(id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+  triggerOdometers();
+}
+
+// ODOMETER TRIGGER
+function triggerOdometers(){
+  document.querySelectorAll('.odometer').forEach(el=>{
+    el.style.animation='none';
+    el.offsetHeight;
+    el.style.animation='odoCount 1.5s ease-out';
+  });
+}
+
+// DEBATE TOGGLE
+function toggleDebate(id){
+  const panel=document.getElementById('debate-'+id);
+  panel.classList.toggle('open');
+}
+
+// BALLON D'OR DATA
+const bdorData=[
+  {year:'2008',winner:'RONALDO',winnerFull:'Cristiano Ronaldo (Man Utd)',wGoals:42,wAssists:8,wApps:49,ruName:'Lionel Messi (Barcelona)',ruGoals:16,ruAssists:13,ruApps:40,note:null},
+  {year:'2009',winner:'MESSI',winnerFull:'Lionel Messi (Barcelona)',wGoals:38,wAssists:18,wApps:51,ruName:'Cristiano Ronaldo (Man Utd)',ruGoals:26,ruAssists:12,ruApps:53,note:null},
+  {year:'2010',winner:'MESSI',winnerFull:'Lionel Messi (Barcelona)',wGoals:47,wAssists:11,wApps:53,ruName:'Andrés Iniesta (Barcelona)',ruGoals:4,ruAssists:9,ruApps:42,note:null,other:true},
+  {year:'2011',winner:'MESSI',winnerFull:'Lionel Messi (Barcelona)',wGoals:53,wAssists:24,wApps:55,ruName:'Cristiano Ronaldo (Real Madrid)',ruGoals:53,ruAssists:15,ruApps:54,note:null},
+  {year:'2012',winner:'MESSI',winnerFull:'Lionel Messi (Barcelona)',wGoals:73,wAssists:29,wApps:60,ruName:'Cristiano Ronaldo (Real Madrid)',ruGoals:60,ruAssists:15,ruApps:55,note:'91 goals in the calendar year — world record.'},
+  {year:'2013',winner:'RONALDO',winnerFull:'Cristiano Ronaldo (Real Madrid)',wGoals:55,wAssists:13,wApps:55,ruName:'Lionel Messi (Barcelona)',ruGoals:60,ruAssists:16,ruApps:50,note:'Messi scored more yet Ronaldo won.'},
+  {year:'2014',winner:'RONALDO',winnerFull:'Cristiano Ronaldo (Real Madrid)',wGoals:51,wAssists:17,wApps:47,ruName:'Lionel Messi (Barcelona)',ruGoals:41,ruAssists:14,ruApps:46,note:null},
+  {year:'2015',winner:'MESSI',winnerFull:'Lionel Messi (Barcelona)',wGoals:58,wAssists:31,wApps:57,ruName:'Cristiano Ronaldo (Real Madrid)',ruGoals:61,ruAssists:22,ruApps:54,note:null,debate:{id:'2015',label:'[COMMUNITY DEBATE: RIGGED?]',altPlayer:'Neymar (Barcelona)',altNote:'Neymar was instrumental in Barcelona\'s historic Treble yet finished 3rd.',altGoals:'39',altAssists:'28',altApps:'51'}},
+  {year:'2016',winner:'RONALDO',winnerFull:'Cristiano Ronaldo (Real Madrid)',wGoals:51,wAssists:15,wApps:48,ruName:'Lionel Messi (Barcelona)',ruGoals:41,ruAssists:26,ruApps:49,note:'Ronaldo won Euro 2016 & UCL.'},
+  {year:'2017',winner:'RONALDO',winnerFull:'Cristiano Ronaldo (Real Madrid)',wGoals:42,wAssists:12,wApps:46,ruName:'Lionel Messi (Barcelona)',ruGoals:54,ruAssists:19,ruApps:52,note:'Ronaldo won UCL. Messi had more goals.'},
+  {year:'2019',winner:'MESSI',winnerFull:'Lionel Messi (Barcelona)',wGoals:51,wAssists:22,wApps:50,ruName:'Virgil van Dijk (Liverpool)',ruGoals:4,ruAssists:2,ruApps:52,note:null,other:true},
+  {year:'2021',winner:'MESSI',winnerFull:'Lionel Messi (Barcelona/PSG)',wGoals:41,wAssists:17,wApps:56,ruName:'Robert Lewandowski (Bayern)',ruGoals:48,ruAssists:9,ruApps:40,note:'Copa América winner. Lewandowski had more goals in fewer apps.',debate:{id:'2021',label:'[COMMUNITY DEBATE: RIGGED?]',altPlayer:'Robert Lewandowski (Bayern Munich)',altNote:'48 goals in 40 apps — a historic single-season record. COVID cancelled 2020 award he likely would have won.',altGoals:'48',altAssists:'9',altApps:'40'}},
+  {year:'2023',winner:'MESSI',winnerFull:'Lionel Messi (PSG/Inter Miami)',wGoals:32,wAssists:25,wApps:55,ruName:'Erling Haaland (Man City)',ruGoals:52,ruAssists:9,ruApps:53,note:'World Cup winner. Haaland scored 52 goals in a Continental Treble season.',debate:{id:'2023',label:'[COMMUNITY DEBATE: RIGGED?]',altPlayer:'Erling Haaland (Manchester City)',altNote:'52 goals, 9 assists in a Continental Treble — historically dominant season yet runner-up.',altGoals:'52',altAssists:'9',altApps:'53'}},
+];
+
+function buildBdor(){
+  const grid=document.getElementById('bdorGrid');
+  grid.innerHTML='';
+  bdorData.forEach(d=>{
+    const isMessi=d.winner==='MESSI';
+    const wColor=isMessi?'var(--messi-primary)':'var(--ronaldo-primary)';
+    const wColorRgb=isMessi?'0,245,255':'255,69,0';
+    const ruIsMessi=!isMessi&&!d.other;
+    const ruIsRonaldo=isMessi&&!d.other;
+    let debateHtml='';
+    if(d.debate){
+      debateHtml=`
+        <div class="debate-toggle" onclick="toggleDebate('${d.debate.id}${d.year}')">
+          <span class="debate-dot"></span>${d.debate.label}
+        </div>
+        <div class="debate-panel" id="debate-${d.debate.id}${d.year}">
+          <div class="warning-badge">⚠ DISPUTED RESULT — COMMUNITY VERDICT: CONTROVERSIAL</div>
+          <div class="debate-stat-block">
+            <div class="dsb-title">OVERLOOKED CANDIDATE: ${d.debate.altPlayer}</div>
+            <div class="dsb-row"><span class="dsb-player">Goals</span><span class="dsb-val">${d.debate.altGoals}</span></div>
+            <div class="dsb-row"><span class="dsb-player">Assists</span><span class="dsb-val">${d.debate.altAssists}</span></div>
+            <div class="dsb-row"><span class="dsb-player">Appearances</span><span class="dsb-val">${d.debate.altApps}</span></div>
+            <div style="margin-top:8px;font-size:0.65rem;color:#ffa500;font-family:'Share Tech Mono',monospace;">${d.debate.altNote}</div>
+          </div>
+        </div>`;
+    }
+    const noteHtml=d.note?`<div class="note-text">${d.note}</div>`:'';
+    grid.innerHTML+=`
+      <div class="bdor-card ${isMessi?'messi-win':'ronaldo-win'}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div>
+            <div class="bdor-winner-label">BALLON D'OR</div>
+            <div class="bdor-year">${d.year}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="bdor-winner-label">WINNER</div>
+            <div class="bdor-winner-name">${d.winner}</div>
+          </div>
+        </div>
+        <div class="bdor-stats">
+          <div class="bdor-player-stat" style="border:1px solid rgba(${wColorRgb},0.3);">
+            <div class="bps-name">WINNER: ${d.winnerFull}</div>
+            <div class="bps-goals" style="color:${wColor};text-shadow:0 0 8px rgba(${wColorRgb},0.5);">${d.wGoals}G</div>
+            <div class="bps-assists" style="color:var(--text-dim);">${d.wAssists}A</div>
+            <div class="bps-apps">${d.wApps} APPS</div>
+          </div>
+          <div class="bdor-player-stat">
+            <div class="bps-name">${d.other?'RUNNER-UP':'RUNNER-UP'}: ${d.ruName}</div>
+            <div class="bps-goals" style="color:var(--text-dim);">${d.ruGoals}G</div>
+            <div class="bps-assists" style="color:var(--text-dim);">${d.ruAssists}A</div>
+            <div class="bps-apps">${d.ruApps} APPS</div>
+          </div>
+        </div>
+        ${noteHtml}
+        ${debateHtml}
+      </div>`;
+  });
+}
+buildBdor();
+
+// CHROMATIC ABERRATION ON SECTION HEADERS
+document.querySelectorAll('.section-header').forEach(h=>{
+  h.addEventListener('mouseenter',()=>{
+    h.style.textShadow='-2px 0 #ff2d9b, 2px 0 #00f5ff';
+    setTimeout(()=>h.style.textShadow='',300);
+  });
+});
+</script>
+</body>
+</html>
